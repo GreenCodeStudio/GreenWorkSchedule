@@ -1,22 +1,22 @@
 
         <div class="pseudoLabel">
-            <span>Pracownik:</span>
+            <span>{{t("Attendance.Attendance.worker")}}:</span>
             <strong>{{worker.name}} {{worker.surname}}</strong>
         </div>
         <:if condition=(startWorker??startAdded??0) >
             <div class="pseudoLabel">
-                <span>Rozpoczęcie:</span>
+                <span>{{t("Attendance.Attendance.start")}}:</span>
                 <strong>{{startWorker??startAdded}}</strong>
             </div>
             <:if condition=((startWorker??startAdded)!=startAdded)>
                 <div class="pseudoLabel">
-                    <span>Rozpoczęcie dodano:</span>
+                    <span>{{t("Attendance.Attendance.startAdded")}}:</span>
                     <strong>{{startAdded}}</strong>
                 </div>
             </:if>
             <:if condition=(startUser?.id!==worker.id)>
                 <div class="pseudoLabel">
-                    <span>Rozpoczęcie przez:</span>
+                    <span>{{t("Attendance.Attendance.startWorker")}}:</span>
                     <strong>{{startUser?.name}} {{startUser?.surname}}</strong>
                 </div>
             </:if>
@@ -24,18 +24,18 @@
 
         <:if condition=(endWorker??endAdded??0) >
             <div class="pseudoLabel">
-                <span>Zakończenie:</span>
+                <span>{{t("Attendance.Attendance.end")}}:</span>
                 <strong>{{endWorker??endAdded}}</strong>
             </div>
             <:if condition=((endWorker??endAdded)!=endAdded)>
                 <div class="pseudoLabel">
-                    <span>Zakończenie dodano:</span>
+                    <span>{{t("Attendance.Attendance.endAdded")}}:</span>
                     <strong>{{endAdded}}</strong>
                 </div>
             </:if>
             <:if condition=(endUser?.id!==worker.id)>
                 <div class="pseudoLabel">
-                    <span>Zakończenie przez:</span>
+                    <span>{{t("Attendance.Attendance.endBy")}}:</span>
                     <strong>{{endUser?.name}} {{endUser?.surname}}</strong>
                 </div>
             </:if>

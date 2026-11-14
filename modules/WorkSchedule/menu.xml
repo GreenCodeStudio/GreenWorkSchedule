@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <menu>
     <element>
+        <order>-20</order>
         <link>/WorkScheduleItem</link>
         <icon>icon-workschedule</icon>
         <title key="WorkSchedule.WorkScheduleList.menu">WorkScheduleItem</title>
