@@ -7,75 +7,75 @@ class AttendanceApi extends \Core\ApiController
      * @ApiEndpoint(
  *   'type' => 'get',
  *   'url' => 'Attendance',
- *   'tags' => 
+ *   'tags' =>
  *   array (
  *     0 => 'Attendance-Attendance',
  *   ),
  *   'description' => 'Get list of Attendance',
- *   'responses' => 
+ *   'responses' =>
  *   array (
- *     200 => 
+ *     200 =>
  *     array (
- *       'content' => 
+ *       'content' =>
  *       array (
- *         'application/json' => 
+ *         'application/json' =>
  *         array (
- *           'schema' => 
+ *           'schema' =>
  *           array (
  *             'type' => 'array',
- *             'items' => 
+ *             'items' =>
  *             array (
  *               'type' => 'object',
- *               'properties' => 
+ *               'properties' =>
  *               array (
- *                 'id' => 
+ *                 'id' =>
  *                 array (
- *                   'type' => 'int(11)',
+ *                   'type' => 'integer',
  *                   'format' => NULL,
  *                 ),
- *                 'worker_id' => 
+ *                 'worker_id' =>
  *                 array (
- *                   'type' => 'int',
+ *                  'type' => 'integer',
  *                   'format' => NULL,
  *                 ),
- *                 'startUser_id' => 
+ *                 'startUser_id' =>
  *                 array (
- *                   'type' => 'int',
+ *                   'type' => 'integer',
  *                   'format' => NULL,
  *                 ),
- *                 'endUser_id' => 
+ *                 'endUser_id' =>
  *                 array (
- *                   'type' => 'int',
+ *                  'type' => 'integer',
  *                   'format' => NULL,
  *                 ),
- *                 'startAdded' => 
+ *                 'startAdded' =>
  *                 array (
- *                   'type' => 'datetime',
+ *                   'type' => 'string',
  *                   'format' => 'date-time',
  *                 ),
- *                 'startWorker' => 
+ *                 'startWorker' =>
  *                 array (
- *                   'type' => 'datetime',
+ *                   'type' => 'string',
  *                   'format' => 'date-time',
  *                 ),
- *                 'startSupervisor' => 
+ *                 'startSupervisor' =>
  *                 array (
- *                   'type' => 'datetime',
+ *                   'type' => 'string',
  *                   'format' => 'date-time',
  *                 ),
- *                 'endAdded' => 
+ *                 'endAdded' =>
  *                 array (
- *                   'type' => 'datetime',
+ *                   'type' => 'string',
  *                   'format' => 'date-time',
  *                 ),
- *                 'endWorker' => 
+ *                 'endWorker' =>
  *                 array (
- *                   'type' => 'datetime',
+ *                   'type' => 'string',
  *                   'format' => 'date-time',
  *                 ),
- *                 'endSupervisor' => 
+ *                 'endSupervisor' =>
  *                 array (
- *                   'type' => 'datetime',
+ *                   'type' => 'string',
  *                   'format' => 'date-time',
  *                 ),
  *               ),
@@ -93,86 +93,86 @@ class AttendanceApi extends \Core\ApiController
         $Attendance = new \Attendance\Attendance();
         return $Attendance->getAll();
     }
-    
+
     /**
      * @ApiEndpoint(
  *   'type' => 'get',
  *   'url' => 'Attendance/{id}',
- *   'tags' => 
+ *   'tags' =>
  *   array (
  *     0 => 'Attendance-Attendance',
  *   ),
  *   'description' => 'Get one Attendance',
- *   'parameters' => 
+ *   'parameters' =>
  *   array (
- *     0 => 
+ *     0 =>
  *     array (
  *       'name' => 'id',
  *       'in' => 'path',
  *       'required' => true,
  *     ),
  *   ),
- *   'responses' => 
+ *   'responses' =>
  *   array (
- *     200 => 
+ *     200 =>
  *     array (
- *       'content' => 
+ *       'content' =>
  *       array (
- *         'application/json' => 
+ *         'application/json' =>
  *         array (
- *           'schema' => 
+ *           'schema' =>
  *           array (
  *             'type' => 'object',
- *             'properties' => 
+ *             'properties' =>
  *             array (
- *               'id' => 
+ *               'id' =>
  *               array (
- *                 'type' => 'int(11)',
+ *                 'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'worker_id' => 
+ *               'worker_id' =>
  *               array (
- *                 'type' => 'int',
+ *                'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'startUser_id' => 
+ *               'startUser_id' =>
  *               array (
- *                 'type' => 'int',
+ *                'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'endUser_id' => 
+ *               'endUser_id' =>
  *               array (
- *                 'type' => 'int',
+ *                'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'startAdded' => 
+ *               'startAdded' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'startWorker' => 
+ *               'startWorker' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'startSupervisor' => 
+ *               'startSupervisor' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'endAdded' => 
+ *               'endAdded' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'endWorker' => 
+ *               'endWorker' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'endSupervisor' => 
+ *               'endSupervisor' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
  *             ),
@@ -193,70 +193,70 @@ class AttendanceApi extends \Core\ApiController
      * @ApiEndpoint(
  *   'type' => 'post',
  *   'url' => 'Attendance',
- *   'tags' => 
+ *   'tags' =>
  *   array (
  *     0 => 'Attendance-Attendance',
  *   ),
  *   'description' => 'Insert one Attendance',
- *   'requestBody' => 
+ *   'requestBody' =>
  *   array (
- *     'content' => 
+ *     'content' =>
  *     array (
- *       'application/json' => 
+ *       'application/json' =>
  *       array (
- *         'schema' => 
+ *         'schema' =>
  *         array (
  *           'type' => 'object',
- *           'properties' => 
+ *           'properties' =>
  *           array (
- *             'id' => 
+ *             'id' =>
  *             array (
- *               'type' => 'int(11)',
+ *               'type' => 'integer',
  *               'format' => NULL,
  *             ),
- *             'worker_id' => 
+ *             'worker_id' =>
  *             array (
- *               'type' => 'int',
+ *              'type' => 'integer',
  *               'format' => NULL,
  *             ),
- *             'startUser_id' => 
+ *             'startUser_id' =>
  *             array (
- *               'type' => 'int',
+ *             'type' => 'integer',
  *               'format' => NULL,
  *             ),
- *             'endUser_id' => 
+ *             'endUser_id' =>
  *             array (
- *               'type' => 'int',
+ *             'type' => 'integer',
  *               'format' => NULL,
  *             ),
- *             'startAdded' => 
+ *             'startAdded' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
- *             'startWorker' => 
+ *             'startWorker' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
- *             'startSupervisor' => 
+ *             'startSupervisor' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
- *             'endAdded' => 
+ *             'endAdded' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
- *             'endWorker' => 
+ *             'endWorker' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
- *             'endSupervisor' => 
+ *             'endSupervisor' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
  *           ),
@@ -264,67 +264,67 @@ class AttendanceApi extends \Core\ApiController
  *       ),
  *     ),
  *   ),
- *   'responses' => 
+ *   'responses' =>
  *   array (
- *     200 => 
+ *     200 =>
  *     array (
- *       'content' => 
+ *       'content' =>
  *       array (
- *         'application/json' => 
+ *         'application/json' =>
  *         array (
- *           'schema' => 
+ *           'schema' =>
  *           array (
  *             'type' => 'object',
- *             'properties' => 
+ *             'properties' =>
  *             array (
- *               'id' => 
+ *               'id' =>
  *               array (
- *                 'type' => 'int(11)',
+ *                 'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'worker_id' => 
+ *               'worker_id' =>
  *               array (
- *                 'type' => 'int',
+ *                'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'startUser_id' => 
+ *               'startUser_id' =>
  *               array (
- *                 'type' => 'int',
+ *                'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'endUser_id' => 
+ *               'endUser_id' =>
  *               array (
- *                 'type' => 'int',
+ *                 'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'startAdded' => 
+ *               'startAdded' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'startWorker' => 
+ *               'startWorker' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'startSupervisor' => 
+ *               'startSupervisor' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'endAdded' => 
+ *               'endAdded' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'endWorker' => 
+ *               'endWorker' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'endSupervisor' => 
+ *               'endSupervisor' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
  *             ),
@@ -342,84 +342,84 @@ class AttendanceApi extends \Core\ApiController
         $id = $Attendance->insert($data);
         return $Attendance->getById($id);
     }
-    
+
         /**
      * @ApiEndpoint(
  *   'type' => 'put',
  *   'url' => 'Attendance/{id}',
- *   'tags' => 
+ *   'tags' =>
  *   array (
  *     0 => 'Attendance-Attendance',
  *   ),
  *   'description' => 'Insert one Attendance',
- *   'parameters' => 
+ *   'parameters' =>
  *   array (
- *     0 => 
+ *     0 =>
  *     array (
  *       'name' => 'id',
  *       'in' => 'path',
  *       'required' => true,
  *     ),
  *   ),
- *   'requestBody' => 
+ *   'requestBody' =>
  *   array (
- *     'content' => 
+ *     'content' =>
  *     array (
- *       'application/json' => 
+ *       'application/json' =>
  *       array (
- *         'schema' => 
+ *         'schema' =>
  *         array (
  *           'type' => 'object',
- *           'properties' => 
+ *           'properties' =>
  *           array (
- *             'id' => 
+ *             'id' =>
  *             array (
- *               'type' => 'int(11)',
+ *              'type' => 'integer',
  *               'format' => NULL,
  *             ),
- *             'worker_id' => 
+ *             'worker_id' =>
  *             array (
- *               'type' => 'int',
+ *              'type' => 'integer',
  *               'format' => NULL,
  *             ),
- *             'startUser_id' => 
+ *             'startUser_id' =>
  *             array (
- *               'type' => 'int',
+ *               'type' => 'integer',
  *               'format' => NULL,
  *             ),
- *             'endUser_id' => 
+ *             'endUser_id' =>
  *             array (
- *               'type' => 'int',
+ *              'type' => 'integer',
  *               'format' => NULL,
  *             ),
- *             'startAdded' => 
+ *             'startAdded' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
- *             'startWorker' => 
+ *             'startWorker' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
- *             'startSupervisor' => 
+ *             'startSupervisor' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
- *             'endAdded' => 
+ *             'endAdded' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
- *             'endWorker' => 
+ *             'endWorker' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
- *             'endSupervisor' => 
+ *             'endSupervisor' =>
  *             array (
- *               'type' => 'datetime',
+ *               'type' => 'string',
  *               'format' => 'date-time',
  *             ),
  *           ),
@@ -427,67 +427,67 @@ class AttendanceApi extends \Core\ApiController
  *       ),
  *     ),
  *   ),
- *   'responses' => 
+ *   'responses' =>
  *   array (
- *     200 => 
+ *     200 =>
  *     array (
- *       'content' => 
+ *       'content' =>
  *       array (
- *         'application/json' => 
+ *         'application/json' =>
  *         array (
- *           'schema' => 
+ *           'schema' =>
  *           array (
  *             'type' => 'object',
- *             'properties' => 
+ *             'properties' =>
  *             array (
- *               'id' => 
+ *               'id' =>
  *               array (
- *                 'type' => 'int(11)',
+ *                'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'worker_id' => 
+ *               'worker_id' =>
  *               array (
- *                 'type' => 'int',
+ *                'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'startUser_id' => 
+ *               'startUser_id' =>
  *               array (
- *                 'type' => 'int',
+ *                'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'endUser_id' => 
+ *               'endUser_id' =>
  *               array (
- *                 'type' => 'int',
+ *                'type' => 'integer',
  *                 'format' => NULL,
  *               ),
- *               'startAdded' => 
+ *               'startAdded' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'startWorker' => 
+ *               'startWorker' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'startSupervisor' => 
+ *               'startSupervisor' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'endAdded' => 
+ *               'endAdded' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'endWorker' => 
+ *               'endWorker' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
- *               'endSupervisor' => 
+ *               'endSupervisor' =>
  *               array (
- *                 'type' => 'datetime',
+ *                 'type' => 'string',
  *                 'format' => 'date-time',
  *               ),
  *             ),
@@ -505,6 +505,6 @@ class AttendanceApi extends \Core\ApiController
         $Attendance->update($id, $data);
         return $Attendance->getById($id);
     }
-    
+
 
 }

@@ -1,240 +1,196 @@
 <?php
+
 namespace WorkSchedule\Api;
+
+use ApiEndpoint;
 
 class WorkScheduleItemApi extends \Core\ApiController
 {
-/**
-     * @ApiEndpoint(
- *   'type' => 'get',
- *   'url' => 'WorkScheduleItem',
- *   'tags' => 
- *   array (
- *     0 => 'WorkSchedule-WorkScheduleItem',
- *   ),
- *   'description' => 'Get list of WorkScheduleItem',
- *   'responses' => 
- *   array (
- *     200 => 
- *     array (
- *       'content' => 
- *       array (
- *         'application/json' => 
- *         array (
- *           'schema' => 
- *           array (
- *             'type' => 'array',
- *             'items' => 
- *             array (
- *               'type' => 'object',
- *               'properties' => 
- *               array (
- *                 'id' => 
- *                 array (
- *                   'type' => 'int(11)',
- *                   'format' => NULL,
- *                 ),
- *                 'user_id' => 
- *                 array (
- *                   'type' => 'int(11)',
- *                   'format' => NULL,
- *                 ),
- *                 'work_schedule_id' => 
- *                 array (
- *                   'type' => 'int(11)',
- *                   'format' => NULL,
- *                 ),
- *                 'start' => 
- *                 array (
- *                   'type' => 'datetime',
- *                   'format' => 'date-time',
- *                 ),
- *                 'end' => 
- *                 array (
- *                   'type' => 'datetime',
- *                   'format' => 'date-time',
- *                 ),
- *               ),
- *             ),
- *           ),
- *         ),
- *       ),
- *     ),
- *   ),
- * )
-     **/
+    #[ApiEndpoint(
+        type: 'get',
+        url: 'WorkScheduleItem',
+        tags: ['WorkSchedule'],
+        description: 'List work schedule (timesheet). ',
+        responses: [
+            200 => [
+                'content' => [
+                    'application/json' => [
+                        'schema' => [
+                            'type' => 'array',
+                            'items' => [
+                                'type' => 'object',
+                                'properties' => [
+                                    'id' => [
+                                        'type' => 'integer',
+                                        'format' => null,
+                                    ],
+                                    'user' => [
+                                        'type' => 'object',
+                                        'properties' => [
+                                            'id' => [
+                                                'type' => 'integer',
+                                                'format' => null,
+                                            ],
+                                            'firstName' => [
+                                                'type' => 'string',
+                                                'format' => null,
+                                            ],
+                                            'lastName' => [
+                                                'type' => 'string',
+                                                'format' => null,
+                                            ],
+                                        ],
+                                    ],
+                                    'work_schedule_id' => [
+                                        'type' => 'integer',
+                                        'format' => null,
+                                    ],
+                                    'start' => [
+                                        'type' => 'string',
+                                        'format' => 'date-time',
+                                    ],
+                                    'end' => [
+                                        'type' => 'string',
+                                        'format' => 'date-time',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    )]
     public function getList()
     {
         $this->will('WorkScheduleItem', 'show');
         $WorkScheduleItem = new \WorkSchedule\WorkScheduleItem();
         return $WorkScheduleItem->getAll();
     }
-    
-    /**
-     * @ApiEndpoint(
- *   'type' => 'get',
- *   'url' => 'WorkScheduleItem/{id}',
- *   'tags' => 
- *   array (
- *     0 => 'WorkSchedule-WorkScheduleItem',
- *   ),
- *   'description' => 'Get one WorkScheduleItem',
- *   'parameters' => 
- *   array (
- *     0 => 
- *     array (
- *       'name' => 'id',
- *       'in' => 'path',
- *       'required' => true,
- *     ),
- *   ),
- *   'responses' => 
- *   array (
- *     200 => 
- *     array (
- *       'content' => 
- *       array (
- *         'application/json' => 
- *         array (
- *           'schema' => 
- *           array (
- *             'type' => 'object',
- *             'properties' => 
- *             array (
- *               'id' => 
- *               array (
- *                 'type' => 'int(11)',
- *                 'format' => NULL,
- *               ),
- *               'user_id' => 
- *               array (
- *                 'type' => 'int(11)',
- *                 'format' => NULL,
- *               ),
- *               'work_schedule_id' => 
- *               array (
- *                 'type' => 'int(11)',
- *                 'format' => NULL,
- *               ),
- *               'start' => 
- *               array (
- *                 'type' => 'datetime',
- *                 'format' => 'date-time',
- *               ),
- *               'end' => 
- *               array (
- *                 'type' => 'datetime',
- *                 'format' => 'date-time',
- *               ),
- *             ),
- *           ),
- *         ),
- *       ),
- *     ),
- *   ),
- * )
-     **/
+
+    #[ApiEndpoint(
+        type: 'get',
+        url: 'WorkScheduleItem/{id}',
+        tags: ['WorkSchedule'],
+        description: 'Get one WorkScheduleItem',
+        responses: [
+            200 => [
+                'content' => [
+                    'application/json' => [
+                        'schema' => [
+                            'type' => 'object',
+                            'properties' => [
+                                'id' => [
+                                    'type' => 'integer',
+                                    'format' => null,
+                                ],
+                                'user_id' => [
+                                    'type' => 'integer',
+                                    'format' => null,
+                                ],
+                                'work_schedule_id' => [
+                                    'type' => 'integer',
+                                    'format' => null,
+                                ],
+                                'start' => [
+                                    'type' => 'string',
+                                    'format' => 'date-time',
+                                ],
+                                'end' => [
+                                    'type' => 'string',
+                                    'format' => 'date-time',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        parameters: [
+            [
+                'name' => 'id',
+                'in' => 'path',
+                'required' => true,
+            ],
+        ],
+    )]
     public function getOneById(int $id)
     {
         $this->will('WorkScheduleItem', 'show');
         $WorkScheduleItem = new \WorkSchedule\WorkScheduleItem();
         return $WorkScheduleItem->getById($id);
     }
-     /**
-     * @ApiEndpoint(
- *   'type' => 'post',
- *   'url' => 'WorkScheduleItem',
- *   'tags' => 
- *   array (
- *     0 => 'WorkSchedule-WorkScheduleItem',
- *   ),
- *   'description' => 'Insert one WorkScheduleItem',
- *   'requestBody' => 
- *   array (
- *     'content' => 
- *     array (
- *       'application/json' => 
- *       array (
- *         'schema' => 
- *         array (
- *           'type' => 'object',
- *           'properties' => 
- *           array (
- *             'id' => 
- *             array (
- *               'type' => 'int(11)',
- *               'format' => NULL,
- *             ),
- *             'user_id' => 
- *             array (
- *               'type' => 'int(11)',
- *               'format' => NULL,
- *             ),
- *             'work_schedule_id' => 
- *             array (
- *               'type' => 'int(11)',
- *               'format' => NULL,
- *             ),
- *             'start' => 
- *             array (
- *               'type' => 'datetime',
- *               'format' => 'date-time',
- *             ),
- *             'end' => 
- *             array (
- *               'type' => 'datetime',
- *               'format' => 'date-time',
- *             ),
- *           ),
- *         ),
- *       ),
- *     ),
- *   ),
- *   'responses' => 
- *   array (
- *     200 => 
- *     array (
- *       'content' => 
- *       array (
- *         'application/json' => 
- *         array (
- *           'schema' => 
- *           array (
- *             'type' => 'object',
- *             'properties' => 
- *             array (
- *               'id' => 
- *               array (
- *                 'type' => 'int(11)',
- *                 'format' => NULL,
- *               ),
- *               'user_id' => 
- *               array (
- *                 'type' => 'int(11)',
- *                 'format' => NULL,
- *               ),
- *               'work_schedule_id' => 
- *               array (
- *                 'type' => 'int(11)',
- *                 'format' => NULL,
- *               ),
- *               'start' => 
- *               array (
- *                 'type' => 'datetime',
- *                 'format' => 'date-time',
- *               ),
- *               'end' => 
- *               array (
- *                 'type' => 'datetime',
- *                 'format' => 'date-time',
- *               ),
- *             ),
- *           ),
- *         ),
- *       ),
- *     ),
- *   ),
- * )
-     **/
+
+    #[ApiEndpoint(
+        type: 'post',
+        url: 'WorkScheduleItem',
+        tags: ['WorkSchedule'],
+        description: 'Insert one WorkScheduleItem',
+        responses: [
+            200 => [
+                'content' => [
+                    'application/json' => [
+                        'schema' => [
+                            'type' => 'object',
+                            'properties' => [
+                                'id' => [
+                                    'type' => 'integer',
+                                    'format' => null,
+                                ],
+                                'user_id' => [
+                                    'type' => 'integer',
+                                    'format' => null,
+                                ],
+                                'work_schedule_id' => [
+                                    'type' => 'integer',
+                                    'format' => null,
+                                ],
+                                'start' => [
+                                    'type' => 'string',
+                                    'format' => 'date-time',
+                                ],
+                                'end' => [
+                                    'type' => 'string',
+                                    'format' => 'date-time',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        requestBody: [
+            'content' => [
+                'application/json' => [
+                    'schema' => [
+                        'type' => 'object',
+                        'properties' => [
+                            'user_id' => [
+                                'type' => 'integer',
+                                'format' => null,
+                                'description'=>'Id from User table',
+                            ],
+                            'work_schedule_id' => [
+                                'type' => 'integer',
+                                'format' => null,
+                                'description'=>'Can be null',
+                            ],
+                            'start' => [
+                                'type' => 'string',
+                                'format' => 'date-time',
+                                'description'=>'Datetime format: YYYY-MM-DD HH:MM:SS',
+                            ],
+                            'end' => [
+                                'type' => 'string',
+                                'format' => 'date-time',
+                                'description'=>'Datetime format: YYYY-MM-DD HH:MM:SS',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    )]
     public function insert($data)
     {
         $this->will('WorkScheduleItem', 'add');
@@ -242,112 +198,84 @@ class WorkScheduleItemApi extends \Core\ApiController
         $id = $WorkScheduleItem->insert($data);
         return $WorkScheduleItem->getById($id);
     }
-    
-        /**
-     * @ApiEndpoint(
- *   'type' => 'put',
- *   'url' => 'WorkScheduleItem/{id}',
- *   'tags' => 
- *   array (
- *     0 => 'WorkSchedule-WorkScheduleItem',
- *   ),
- *   'description' => 'Insert one WorkScheduleItem',
- *   'parameters' => 
- *   array (
- *     0 => 
- *     array (
- *       'name' => 'id',
- *       'in' => 'path',
- *       'required' => true,
- *     ),
- *   ),
- *   'requestBody' => 
- *   array (
- *     'content' => 
- *     array (
- *       'application/json' => 
- *       array (
- *         'schema' => 
- *         array (
- *           'type' => 'object',
- *           'properties' => 
- *           array (
- *             'id' => 
- *             array (
- *               'type' => 'int(11)',
- *               'format' => NULL,
- *             ),
- *             'user_id' => 
- *             array (
- *               'type' => 'int(11)',
- *               'format' => NULL,
- *             ),
- *             'work_schedule_id' => 
- *             array (
- *               'type' => 'int(11)',
- *               'format' => NULL,
- *             ),
- *             'start' => 
- *             array (
- *               'type' => 'datetime',
- *               'format' => 'date-time',
- *             ),
- *             'end' => 
- *             array (
- *               'type' => 'datetime',
- *               'format' => 'date-time',
- *             ),
- *           ),
- *         ),
- *       ),
- *     ),
- *   ),
- *   'responses' => 
- *   array (
- *     200 => 
- *     array (
- *       'content' => 
- *       array (
- *         'application/json' => 
- *         array (
- *           'schema' => 
- *           array (
- *             'type' => 'object',
- *             'properties' => 
- *             array (
- *               'id' => 
- *               array (
- *                 'type' => 'int(11)',
- *                 'format' => NULL,
- *               ),
- *               'user_id' => 
- *               array (
- *                 'type' => 'int(11)',
- *                 'format' => NULL,
- *               ),
- *               'work_schedule_id' => 
- *               array (
- *                 'type' => 'int(11)',
- *                 'format' => NULL,
- *               ),
- *               'start' => 
- *               array (
- *                 'type' => 'datetime',
- *                 'format' => 'date-time',
- *               ),
- *               'end' => 
- *               array (
- *                 'type' => 'datetime',
- *                 'format' => 'date-time',
- *               ),
- *             ),
- *           ),
- *         ),
- *       ),
- *     ),
- *   ),
- * )
-     **/
+
+    #[ApiEndpoint(
+        type: 'put',
+        url: 'WorkScheduleItem/{id}',
+        tags: ['WorkSchedule'],
+        description: 'Insert one WorkScheduleItem',
+        parameters: [
+            [
+                'name' => 'id',
+                'in' => 'path',
+                'required' => true,
+            ],
+        ],
+        requestBody: [
+            'content' => [
+                'application/json' => [
+                    'schema' => [
+                        'type' => 'object',
+                        'properties' => [
+                            'id' => [
+                                'type' => 'integer',
+                                'format' => null,
+                            ],
+                            'user_id' => [
+                                'type' => 'integer',
+                                'format' => null,
+                            ],
+                            'work_schedule_id' => [
+                                'type' => 'integer',
+                                'format' => null,
+                            ],
+                            'start' => [
+                                'type' => 'string',
+                                'format' => 'date-time',
+                            ],
+                            'end' => [
+                                'type' => 'string',
+                                'format' => 'date-time',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+        responses: [
+            200 => [
+                'content' => [
+                    'application/json' => [
+                        'schema' => [
+                            'type' => 'object',
+                            'properties' => [
+                                'id' => [
+                                    'type' => 'integer',
+                                    'format' => null,
+                                ],
+                                'user_id' => [
+                                    'type' => 'integer',
+                                    'format' => null,
+                                ],
+                                'work_schedule_id' => [
+                                    'type' => 'integer',
+                                    'format' => null,
+                                ],
+                                'start' => [
+                                    'type' => 'string',
+                                    'format' => 'date-time',
+                                ],
+                                'end' => [
+                                    'type' => 'string',
+                                    'format' => 'date-time',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    )]
     public function update($data, int $id)
     {
         $this->will('WorkScheduleItem', 'edit');
@@ -355,6 +283,5 @@ class WorkScheduleItemApi extends \Core\ApiController
         $WorkScheduleItem->update($id, $data);
         return $WorkScheduleItem->getById($id);
     }
-    
 
 }
