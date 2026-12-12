@@ -38,12 +38,6 @@ class AttendanceRepository extends \Core\Repository
                 throw new Exception();
             return ' ORDER BY '.DB::safeKey($mapping[$options->sort->col]).' '.($options->sort->desc ? 'DESC' : 'ASC').' ';
         }
-    }    public function getAll()
-    {
-        if($this->archiveMode == static::ArchiveMode_OnlyExisting)
-            return DB::get("SELECT * FROM attendance WHERE is_archived = 0");
-        else
-            return DB::get("SELECT * FROM attendance");
     }
 
     public function getCurrentByUserId($getUserId)
@@ -89,5 +83,10 @@ LEFT JOIN comment c ON c.object_type = 'Attendance' AND c.object_id = a.id
 WHERE a.worker_id = ?
 GROUP BY a.id
 ORDER BY startAdded DESC LIMIT $count", [$userId]);
+    }
+
+    public function getAll()
+    {
+        return DB::get("SELECT * FROM attendance");
     }
 }
