@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<menu>
+    <element>
+        <order>1000</order>
+        <title>Timeline</title>
+        <icon>icon-timeline</icon>
+        <link>/Timeline</link>
+    </element>
+</menu>

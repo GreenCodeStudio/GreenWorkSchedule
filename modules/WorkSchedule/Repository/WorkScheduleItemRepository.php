@@ -93,4 +93,11 @@ FROM work_schedule_item wsi
 JOIN user u ON u.id = wsi.user_id
          WHERE wsi.is_archived = 0", []);
     }
+
+    public function getForTimeline(\DateTime $start, \DateTime $end)
+    {
+        return DB::funquery("SELECT wsi.*, DATE_FORMAT( wsi.start, '%Y-%m-%dT%TZ') as start,DATE_FORMAT( wsi.end, '%Y-%m-%dT%TZ') as end
+         FROM work_schedule_item wsi
+         WHERE wsi.is_archived = 0", [])->toAssocArray(fn($row) => $row->id);
+    }
 }

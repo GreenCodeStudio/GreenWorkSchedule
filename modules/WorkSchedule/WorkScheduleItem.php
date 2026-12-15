@@ -89,4 +89,8 @@ class WorkScheduleItem extends \Core\BussinesLogic
     {
         return $this->defaultDB->getNextByUserId($getUserId);
     }
+    public function getForTimeline(\DateTime $start, \DateTime $end)
+    {
+        return $this->defaultDB->getForTimeline($start, $end);
+    }
 }
